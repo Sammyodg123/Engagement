@@ -39,7 +39,7 @@ function cleanText(value, max) {
 function validWhatsAppUrl(raw) {
   try {
     const url = new URL(raw);
-    const host = url.hostname.toLowerCase().replace(/^www\\./, '');
+    const host = url.hostname.toLowerCase().replace(/^www\./, '');
     return url.protocol === 'https:' && host === 'whatsapp.com' && url.pathname.startsWith('/channel/');
   } catch (_) { return false; }
 }
@@ -97,7 +97,7 @@ app.post('/api/orders', (req, res) => {
     return res.status(400).json({ ok: false, error: 'Enter a public WhatsApp Channel link beginning with https://whatsapp.com/channel/.' });
   }
   if (brief.length < 10) return res.status(400).json({ ok: false, error: 'Campaign brief must contain at least 10 characters.' });
-  if (contactEmail && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(contactEmail)) {
+  if (contactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contactEmail)) {
     return res.status(400).json({ ok: false, error: 'Enter a valid contact email address.' });
   }
 
